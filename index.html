@@ -432,7 +432,7 @@ var listEl=document.getElementById('cardList');
 var countEl=document.getElementById('resCount');
 var noHitEl=document.getElementById('noHitNote');
 var curQ='';var CAP=60;var ST={};
-var searchStart=null;var debTimer=null;var lastNoHitQuery=null;
+var searchStart=null;var debTimer=null;var lastNoHitQuery=null;var lastSearchLogQ=null;
 
 // ============================================================
 // Render
@@ -463,7 +463,13 @@ function render(){
     return;
   }
   noHitEl.style.display='none';
+  lastNoHitQuery=null;
   listEl.innerHTML=cap.map(function(grp,gi){return buildCard(grp,gi)}).join('');
+  // 検索実行ログ（ヒットあり時 — 一覧表示のみ、タップ前）
+  if(q!==lastSearchLogQ){
+    logRecord({foodName:'(search)',branches:0,choice:'—',result:'search',note:'',hitCount:groups.length,hasBranch:false});
+    lastSearchLogQ=q;
+  }
 }
 
 function judgeLabel(j){
@@ -653,7 +659,7 @@ function handleInput(){
   curQ=qEl.value;
   clrBtn.classList.toggle('show',!!curQ);
   if(curQ&&!searchStart)searchStart=Date.now();
-  if(!curQ){searchStart=null;lastNoHitQuery=null;Object.keys(ST).forEach(function(k){delete ST[k]});}
+  if(!curQ){searchStart=null;lastNoHitQuery=null;lastSearchLogQ=null;Object.keys(ST).forEach(function(k){delete ST[k]});}
   clearTimeout(debTimer);
   debTimer=setTimeout(function(){Object.keys(ST).forEach(function(k){delete ST[k]});render();},800);
 }
