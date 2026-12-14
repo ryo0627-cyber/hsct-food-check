@@ -668,6 +668,9 @@ clrBtn.onclick=function(){qEl.value='';curQ='';clrBtn.classList.remove('show');
 // ============================================================
 var LOG_KEY='hsct_food_log_v2';
 var SESSION_ID='sess_'+Date.now().toString(36);
+// ログ送信先URL（Google Apps Script デプロイURL を設定）
+// 空文字のままならローカル保存のみ。URLを設定するとサーバーにも送信。
+var LOG_ENDPOINT='';
 
 function loadLog(){try{return JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch(e){return[];}}
 function saveLog(log){try{localStorage.setItem(LOG_KEY,JSON.stringify(log));}catch(e){}}
@@ -694,6 +697,17 @@ function logRecord(rec){
   };
   var log=loadLog();log.push(entry);saveLog(log);
   searchStart=now;
+  // サーバー送信（LOG_ENDPOINTが設定されている場合のみ）
+  if(LOG_ENDPOINT){
+    try{
+      fetch(LOG_ENDPOINT,{
+        method:'POST',
+        headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify(entry),
+        mode:'no-cors'
+      }).catch(function(){});
+    }catch(e){}
+  }
 }
 
 window.openLog=function(){
