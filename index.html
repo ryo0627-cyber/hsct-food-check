@@ -670,7 +670,7 @@ var LOG_KEY='hsct_food_log_v2';
 var SESSION_ID='sess_'+Date.now().toString(36);
 // ログ送信先URL（Google Apps Script デプロイURL を設定）
 // 空文字のままならローカル保存のみ。URLを設定するとサーバーにも送信。
-var LOG_ENDPOINT='';
+var LOG_ENDPOINT='https://script.google.com/macros/s/AKfycbzxae7RaYj6cu_T5fSgljCnbz7JQ2cjoufSetaEyX75dv4yZjCgtWQtd-BqhORrUyai/exec';
 
 function loadLog(){try{return JSON.parse(localStorage.getItem(LOG_KEY)||'[]');}catch(e){return[];}}
 function saveLog(log){try{localStorage.setItem(LOG_KEY,JSON.stringify(log));}catch(e){}}
